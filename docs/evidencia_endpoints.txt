@@ -1,0 +1,44 @@
+﻿============================================================
+  EVIDENCIA DE PRUEBAS - Sistema de Gestion de Tareas API
+  Fecha: 2026-04-16 10:24:55
+============================================================
+
+=== PRUEBA 1: GET /api/tareas (lista vacia inicial) ===
+[{"id":1,"titulo":"Implementar autenticacion","descripcion":"Agregar JWT al proyecto","estado":"PENDIENTE"}]
+HTTP_STATUS:200
+
+=== PRUEBA 2: POST /api/tareas (JSON valido - crear tarea 1) ===
+{"id":2,"titulo":"Implementar autenticacion","descripcion":"Agregar JWT al proyecto","estado":"PENDIENTE"}
+HTTP_STATUS:201
+
+=== PRUEBA 3: POST /api/tareas (JSON valido - crear tarea 2) ===
+{"id":3,"titulo":"Crear tests unitarios","descripcion":"Cobertura minima 80%","estado":"PENDIENTE"}
+HTTP_STATUS:201
+
+=== PRUEBA 4: GET /api/tareas (debe mostrar 2 tareas creadas) ===
+[{"id":1,"titulo":"Implementar autenticacion","descripcion":"Agregar JWT al proyecto","estado":"PENDIENTE"},{"id":2,"titulo":"Implementar autenticacion","descripcion":"Agregar JWT al proyecto","estado":"PENDIENTE"},{"id":3,"titulo":"Crear tests unitarios","descripcion":"Cobertura minima 80%","estado":"PENDIENTE"}]
+HTTP_STATUS:200
+
+=== PRUEBA 5: POST /api/tareas SIN titulo (debe retornar 400 Bad Request) ===
+{"titulo":"no debe estar vac├¡o"}
+HTTP_STATUS:400
+
+=== PRUEBA 6: GET /api/tareas/999 (debe retornar 404 Not Found) ===
+{"error":"No se encontr├│ la tarea con id: 999"}
+HTTP_STATUS:404
+
+=== PRUEBA 7: PATCH /api/tareas/1/estado?estado=EN_PROGRESO ===
+{"id":1,"titulo":"Implementar autenticacion","descripcion":"Agregar JWT al proyecto","estado":"EN_PROGRESO"}
+HTTP_STATUS:200
+
+=== PRUEBA 8: DELETE /api/tareas/1 (debe retornar 204 No Content) ===
+
+HTTP_STATUS:204
+
+=== PRUEBA 9: GET /api/tareas/1 post-delete (debe retornar 404) ===
+{"error":"No se encontr├│ la tarea con id: 1"}
+HTTP_STATUS:404
+
+============================================================
+  FIN DE EVIDENCIAS
+============================================================
